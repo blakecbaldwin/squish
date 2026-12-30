@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Squish: shrink a video in your browser</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Squish</h1>
+        <p>Shrink a video to fit under an upload limit.</p>
+        <p class="private"><strong>Your video never leaves your computer.</strong> Everything runs in this browser tab. Nothing is uploaded.</p>
+      </header>
+
+      <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose a video">
+        <strong>Drop a video here</strong>
+        <span>or click to choose a file</span>
+        <input id="file" type="file" accept="video/*,.mkv,.mov,.avi" hidden />
+      </div>
+
+      <section class="panel">
+        <h2>Target size</h2>
+        <div id="presets" class="presets"></div>
+        <label class="custom">Custom <input id="custom" type="number" min="1" max="100000" step="1" value="100" /> MB</label>
+      </section>
+
+      <section id="file-card" class="file" hidden>
+        <div class="top"><span id="name" class="name"></span><span id="meta" class="meta"></span></div>
+        <div id="notes"></div>
+        <div id="status" class="status"></div>
+        <div id="bar" class="bar" hidden><i></i></div>
+      </section>
+
+      <div class="actions">
+        <button id="start" class="primary" disabled>Squish</button>
+        <button id="cancel" hidden>Cancel</button>
+        <a id="download" class="button primary" hidden>Download</a>
+      </div>
+      <p class="foot">Prefer a faster, bigger-file option? <a href="https://github.com/blakecbaldwin/squish/releases/latest/download/Squish-Setup.exe">Get the Windows desktop app</a>.</p>
+      <footer class="foot">
+        <a href="/licenses/">Licenses and source code</a>
+        <span>Squish isn't affiliated with Discord or OpenAI; preset names just describe their upload limits.</span>
+      </footer>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

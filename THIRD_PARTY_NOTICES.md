@@ -26,9 +26,28 @@ Both binaries are distributed under the GNU General Public License, version 3 or
 - **Corresponding FFmpeg source:** <https://ffmpeg.org/releases/ffmpeg-4.0.2.tar.xz>
 - **Build information and scripts:** [original provider build readme](licenses/ffprobe-4.0.2-zeranoe-README.txt), which lists the configure options and the versions of the included libraries. Run `ffprobe -hide_banner -buildconf` to see its configure options. Zeranoe's own compilation scripts were not found.
 
+## Browser version: ffmpeg.wasm
+
+The browser version serves these ffmpeg.wasm components from its own website. The source links are the exact upstream commits recorded in the packages' npm build provenance.
+
+| Component | Version | License | Corresponding source |
+| --- | --- | --- | --- |
+| @ffmpeg/ffmpeg | 0.13.0 | [MIT](licenses/ffmpeg-wasm-MIT.txt) | [Source](https://github.com/ffmpegwasm/ffmpeg.wasm/tree/60210d087f9848852e923d49c18027ff18896da2/packages/ffmpeg) |
+| @ffmpeg/util | 0.13.0 | [MIT](licenses/ffmpeg-wasm-MIT.txt) | [Source](https://github.com/ffmpegwasm/ffmpeg.wasm/tree/3146581ad86e22caa3e2d689a90fc8886edc5125/packages/util) |
+| @ffmpeg/core | 0.13.0 | [GPL-2.0-or-later](licenses/GPL-2.0.txt) | [Source](https://github.com/ffmpegwasm/ffmpeg.wasm/tree/3146581ad86e22caa3e2d689a90fc8886edc5125/packages/core) |
+| @ffmpeg/core-mt | 0.13.0 | [GPL-2.0-or-later](licenses/GPL-2.0.txt) | [Source](https://github.com/ffmpegwasm/ffmpeg.wasm/tree/60210d087f9848852e923d49c18027ff18896da2/packages/core-mt) |
+
+The single-threaded core (`@ffmpeg/core`) and the multithreaded core (`@ffmpeg/core-mt`) are builds of **FFmpeg 9.0.2**, licensed under the GNU General Public License, version 2 or (at your option) any later version, and provided WITHOUT ANY WARRANTY. The full text is in [licenses/GPL-2.0.txt](licenses/GPL-2.0.txt); [GPL-3.0](licenses/GPL-3.0.txt), [LGPL-2.1](licenses/LGPL-2.1.txt) and [LGPL-3.0](licenses/LGPL-3.0.txt) are also provided.
+
+- **Corresponding FFmpeg source:** [FFmpeg 9.0.2 at 946fcce](https://github.com/FFmpeg/FFmpeg/tree/946fcce07b6dcd0331c8cc609192aeff5e1924f8)
+- **Patches and build scripts:** [ffmpeg.wasm at 3146581](https://github.com/ffmpegwasm/ffmpeg.wasm/tree/3146581ad86e22caa3e2d689a90fc8886edc5125), including its [Dockerfile](https://github.com/ffmpegwasm/ffmpeg.wasm/blob/3146581ad86e22caa3e2d689a90fc8886edc5125/Dockerfile), which pins the source of each included library.
+- **Included libraries:** [licenses and source links](licenses/ffmpeg-wasm-libraries.txt).
+
+The WebAssembly files are split into parts for hosting and rejoined by the browser without changing their contents. Copies of the license texts are served by the website from `web/public/licenses/`, together with its license page.
+
 ## Source code offer
 
-On request, Blake Baldwin will provide the complete corresponding source for the bundled FFmpeg binaries for at least three years; open an issue on the repo. Requests can be made at <https://github.com/blakecbaldwin/squish/issues>.
+On request, Blake Baldwin will provide the complete corresponding source for the bundled FFmpeg binaries and the browser version's FFmpeg WebAssembly cores for at least three years; open an issue on the repo. Requests can be made at <https://github.com/blakecbaldwin/squish/issues>.
 
 ## Electron and Chromium
 

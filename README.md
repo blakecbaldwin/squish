@@ -6,6 +6,8 @@
 
 Prefer no install? Get the [portable version](https://github.com/blakecbaldwin/squish/releases/latest/download/Squish-Portable.exe) instead. It runs straight from the file you download.
 
+Or try it in your browser: https://squish-web.<subdomain>.workers.dev (TODO: replace after deploy). Your video never leaves your computer.
+
 1. Download the installer above and open it. Pick a folder if you like, then finish the install.
 2. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**. This happens because the app isn't code-signed.
 3. Open Squish, drop in a video, pick a size, and click start. The smaller copy is saved next to your original.
@@ -105,5 +107,7 @@ tests/        vitest
 ## License
 
 Squish is released under the [MIT License](LICENSE). The bundled FFmpeg (ffmpeg and ffprobe) is licensed under the GNU General Public License (GPL); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for license texts and source code.
+
+The browser version uses @ffmpeg/ffmpeg 0.13.0 and @ffmpeg/util 0.13.0 (MIT), and @ffmpeg/core 0.13.0 and @ffmpeg/core-mt 0.13.0 (GPL-2.0-or-later, FFmpeg 9.0.2). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md#browser-version-ffmpegwasm) for their source code and the [GPLv2](licenses/GPL-2.0.txt), [GPLv3](licenses/GPL-3.0.txt) and [MIT](licenses/ffmpeg-wasm-MIT.txt) license texts. The website also serves these on its `/licenses/` page.
 
 Squish isn't affiliated with Discord or OpenAI; preset names just describe their upload limits.

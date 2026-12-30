@@ -54,7 +54,7 @@ export function buildArgs(spec: EncodeSpec, pass: number, srcFps: number): strin
 
   const last = pass === passesFor(encoder)
   if (!last) {
-    args.push('-an', '-f', 'null', process.platform === 'win32' ? 'NUL' : '/dev/null')
+    args.push('-an', '-f', 'null', globalThis.process?.platform === 'win32' ? 'NUL' : '/dev/null')
     return args
   }
   if (spec.hasAudio) {
