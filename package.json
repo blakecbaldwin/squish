@@ -11,7 +11,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "build": "electron-vite build",
-    "web:dev": "vite --config web/vite.config.ts web",
+    "web:dev": "node web/prepare-core.mjs && vite --config web/vite.config.ts web",
     "web:build": "node web/prepare-core.mjs && vite build --config web/vite.config.ts web",
     "web:preview": "vite preview --config web/vite.config.ts web",
     "dist":"npm run build && electron-builder --win nsis portable --x64 --publish never"

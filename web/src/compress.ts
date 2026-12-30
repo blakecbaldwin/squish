@@ -22,8 +22,9 @@ function loadWasm(): Promise<string> {
   return wasmUrl
 }
 
-async function start(file: File, logs?: string[]): Promise<FFmpeg> {
+async function start(file: File, logs?: string[], signal?: AbortSignal): Promise<FFmpeg> {
   const ff = new FFmpeg()
+  signal?.addEventListener('abort', () => ff.terminate()) // also stops a load in progress
   if (logs) ff.on('log', (e) => logs.push(e.message))
   await ff.load({ coreURL: base() + 'ffmpeg-core.js', wasmURL: await loadWasm() })
   await ff.createDir('/in')
@@ -64,8 +65,7 @@ export async function compress(
   onProgress: (p: Progress) => void,
   signal: AbortSignal
 ): Promise<Result> {
-  const ff = await start(file)
-  signal.addEventListener('abort', () => ff.terminate())
+  const ff = await start(file, undefined, signal)
   try {
     let pass = 0
     let lastOut: Uint8Array | undefined
