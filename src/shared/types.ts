@@ -67,5 +67,6 @@ export interface SquishApi {
   start(req: StartRequest): Promise<void>
   cancel(): Promise<void>
   openFolder(path: string): Promise<void>
+  openLicenses(): Promise<void>
   onEvent(cb: (e: JobEvent) => void): () => void
 }

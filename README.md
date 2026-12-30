@@ -101,3 +101,9 @@ src/preload/  narrow contextBridge API
 src/renderer/ UI (plain TypeScript)
 tests/        vitest
 ```
+
+## License
+
+Squish is released under the [MIT License](LICENSE). The bundled FFmpeg (ffmpeg and ffprobe) is licensed under the GNU General Public License (GPL); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for license texts and source code.
+
+Squish isn't affiliated with Discord or OpenAI; preset names just describe their upload limits.

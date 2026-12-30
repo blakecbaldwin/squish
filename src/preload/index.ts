@@ -10,6 +10,7 @@ const api: SquishApi = {
   saveSettings: (s) => ipcRenderer.invoke('squish:saveSettings', s),
   start: (req) => ipcRenderer.invoke('squish:start', req),
   cancel: () => ipcRenderer.invoke('squish:cancel'),
+  openLicenses: () => ipcRenderer.invoke('squish:openLicenses'),
   openFolder: (path) => ipcRenderer.invoke('squish:openFolder', path),
   onEvent: (cb) => {
     const h = (_: unknown, e: JobEvent): void => cb(e)
