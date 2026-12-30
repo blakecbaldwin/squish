@@ -11,13 +11,20 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "build": "electron-vite build",
-    "dist": "npm run build && electron-builder --win nsis portable --x64 --publish never"
+    "web:dev": "vite --config web/vite.config.ts web",
+    "web:build": "node web/prepare-core.mjs && vite build --config web/vite.config.ts web",
+    "web:preview": "vite preview --config web/vite.config.ts web",
+    "dist":"npm run build && electron-builder --win nsis portable --x64 --publish never"
   },
   "dependencies": {
     "ffmpeg-static": "^5.3.0",
     "ffprobe-static": "^3.1.0"
   },
   "devDependencies": {
+    "@ffmpeg/core": "^0.13.0",
+    "@ffmpeg/core-mt": "^0.13.0",
+    "@ffmpeg/ffmpeg": "^0.13.0",
+    "@ffmpeg/util": "^0.13.0",
     "@types/ffprobe-static": "^2.0.3",
     "@types/node": "^24.0.0",
     "electron": "^45.8.3",
