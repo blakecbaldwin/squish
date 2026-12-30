@@ -1,5 +1,15 @@
 # Squish
 
+## Download for Windows
+
+### [⬇ Download Squish for Windows](https://github.com/blakecbaldwin/squish/releases/latest/download/Squish-Setup-0.1.0.exe)
+
+Prefer no install? Get the [portable version](https://github.com/blakecbaldwin/squish/releases/latest/download/Squish-Portable-0.1.0.exe) instead. It runs straight from the file you download.
+
+1. Download the installer above and open it. Pick a folder if you like, then finish the install.
+2. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**. This happens because the app isn't code-signed.
+3. Open Squish, drop in a video, pick a size, and click start. The smaller copy is saved next to your original.
+
 Windows desktop app that shrinks a video to fit under an upload limit (Discord, email, ChatGPT and more). Drop a file, pick a size, get `<name>-squished-<size>MB.mp4` next to the original. The original is never touched.
 
 Stack: Electron, TypeScript, Vite (electron-vite). ffmpeg and ffprobe are bundled via `ffmpeg-static` and `ffprobe-static`, so nothing else needs installing.
