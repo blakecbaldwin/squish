@@ -1,0 +1,9 @@
+node_modules/
+out/
+dist/
+release/
+.wrangler/
+.hub-tmp/
+.dev.vars
+*.log
+.DS_Store

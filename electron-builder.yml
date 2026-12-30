@@ -1,0 +1,29 @@
+appId: com.blakebaldwin.squish
+productName: Squish
+directories:
+  output: release
+files:
+  - out/**
+  - package.json
+  # ffprobe-static ships every platform; keep only what Windows needs.
+  - "!node_modules/ffprobe-static/bin/darwin/**"
+  - "!node_modules/ffprobe-static/bin/linux/**"
+  - "!node_modules/ffprobe-static/bin/win32/ia32/**"
+asar: true
+# Executables cannot run from inside an asar archive.
+asarUnpack:
+  - node_modules/ffmpeg-static/**
+  - node_modules/ffprobe-static/**
+win:
+  target:
+    - nsis
+    - portable
+  artifactName: Squish-${version}-${arch}-${target}.${ext}
+  # No code signing: builds are unsigned (SmartScreen will warn).
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  artifactName: Squish-Setup-${version}.${ext}
+portable:
+  artifactName: Squish-Portable-${version}.${ext}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Squish</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Squish</h1>
+        <p>Shrink a video to fit under an upload limit.</p>
+      </header>
+
+      <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose videos">
+        <strong>Drop videos here</strong>
+        <span>or click to choose files</span>
+      </div>
+
+      <section class="panel">
+        <h2>Target size</h2>
+        <div id="presets" class="presets"></div>
+        <label class="custom">
+          Custom
+          <input id="custom" type="number" min="1" max="100000" step="1" value="100" />
+          MB
+        </label>
+        <div class="options">
+          <label>Codec
+            <select id="codec">
+              <option value="h264">H.264 (works everywhere)</option>
+              <option value="h265">H.265 (smaller, fewer players)</option>
+            </select>
+          </label>
+          <label id="gpuRow" hidden><input id="gpu" type="checkbox" /> Use NVIDIA GPU (faster, H.264)</label>
+        </div>
+      </section>
+
+      <section id="files" class="files" aria-live="polite"></section>
+
+      <footer>
+        <button id="start" class="primary" disabled>Squish</button>
+        <button id="cancel" hidden>Cancel</button>
+        <button id="clear" class="ghost" hidden>Clear list</button>
+        <span id="hint"></span>
+      </footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
