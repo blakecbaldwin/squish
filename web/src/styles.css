@@ -68,3 +68,4 @@ a { color: var(--cyan-dark); }
 .file { margin-top: 16px; }
 .file .note a { font-weight: 600; }
 @media (max-width: 520px) { main { padding: 16px; } .file .top { flex-direction: column; gap: 2px; } }
+footer.foot { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }

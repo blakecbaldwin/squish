@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squish: licenses and source code</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 "Segoe UI",system-ui,sans-serif;color:#0f172a;background:#f8fafc}
+main{max-width:900px;margin:auto;padding:24px 20px 40px}
+h1{color:#0891b2;font-size:28px} h2{font-size:19px;margin-top:28px}
+a{color:#0e7490} .scroll{overflow-x:auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px} th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #e2e8f0}
+tr:last-child td{border-bottom:0} footer{margin-top:32px;color:#475569}
+</style>
+</head>
+<body>
+<main>
+<p><a href="/">← Back to Squish</a></p>
+<h1>Licenses and source code</h1>
+<p>Squish's own code is copyright (c) 2026 Blake Baldwin and is available under the <a href="Squish-MIT.txt">MIT License</a>. <a href="https://github.com/blakecbaldwin/squish">Squish source code</a>.</p>
+<h2>FFmpeg in the browser version</h2>
+<p>This site serves the following ffmpeg.wasm components itself. The source links below point to the exact upstream commits recorded in each package's npm build provenance.</p>
+<div class="scroll"><table>
+<thead><tr><th>Component</th><th>Version</th><th>License</th><th>Corresponding source</th></tr></thead>
+<tbody>
+<tr><td><code>@ffmpeg/ffmpeg</code><br>Browser wrapper for FFmpeg</td><td>0.13.0</td><td><a href="ffmpeg-wasm-MIT.txt">MIT</a></td><td><a href="https://github.com/ffmpegwasm/ffmpeg.wasm/tree/60210d087f9848852e923d49c18027ff18896da2/packages/ffmpeg">Source (60210d0)</a> · <a href="https://github.com/ffmpegwasm/ffmpeg.wasm/archive/60210d087f9848852e923d49c18027ff18896da2.tar.gz">Download source</a></td></tr><tr><td><code>@ffmpeg/util</code><br>FFmpeg utility helpers (installed dependency; not required by Squish&#x27;s own code)</td><td>0.13.0</td><td><a href="ffmpeg-wasm-MIT.txt">MIT</a></td><td><a href="https://github.com/ffmpegwasm/ffmpeg.wasm/tree/3146581ad86e22caa3e2d689a90fc8886edc5125/packages/util">Source (3146581)</a> · <a href="https://github.com/ffmpegwasm/ffmpeg.wasm/archive/3146581ad86e22caa3e2d689a90fc8886edc5125.tar.gz">Download source</a></td></tr><tr><td><code>@ffmpeg/core</code><br>Single-threaded FFmpeg core</td><td>0.13.0</td><td><a href="GPL-2.0.txt">GPL-2.0-or-later</a></td><td><a href="https://github.com/ffmpegwasm/ffmpeg.wasm/tree/3146581ad86e22caa3e2d689a90fc8886edc5125/packages/core">Source (3146581)</a> · <a href="https://github.com/ffmpegwasm/ffmpeg.wasm/archive/3146581ad86e22caa3e2d689a90fc8886edc5125.tar.gz">Download source</a></td></tr><tr><td><code>@ffmpeg/core-mt</code><br>Multithreaded FFmpeg core</td><td>0.13.0</td><td><a href="GPL-2.0.txt">GPL-2.0-or-later</a></td><td><a href="https://github.com/ffmpegwasm/ffmpeg.wasm/tree/60210d087f9848852e923d49c18027ff18896da2/packages/core-mt">Source (60210d0)</a> · <a href="https://github.com/ffmpegwasm/ffmpeg.wasm/archive/60210d087f9848852e923d49c18027ff18896da2.tar.gz">Download source</a></td></tr>
+</tbody>
+</table></div>
+<p>The two cores contain FFmpeg 9.0.2, copyright (c) the FFmpeg developers, with ffmpeg.wasm patches and bindings. The cores are licensed under the GNU General Public License, version 2 or (at your option) any later version, and are provided <strong>WITHOUT ANY WARRANTY</strong>. You may copy, modify and redistribute them under those terms. Squish's MIT License does not change the license of these components.</p>
+<p>The WebAssembly binaries are split into smaller files for hosting and rejoined by your browser; their contents are otherwise unmodified.</p>
+<ul>
+<li><a href="https://github.com/FFmpeg/FFmpeg/tree/946fcce07b6dcd0331c8cc609192aeff5e1924f8">FFmpeg 9.0.2 corresponding source</a> (<a href="https://github.com/FFmpeg/FFmpeg/archive/946fcce07b6dcd0331c8cc609192aeff5e1924f8.tar.gz">download archive</a>)</li>
+<li><a href="https://github.com/ffmpegwasm/ffmpeg.wasm/tree/3146581ad86e22caa3e2d689a90fc8886edc5125">ffmpeg.wasm source, including patches and Docker build scripts</a></li>
+<li><a href="https://github.com/ffmpegwasm/ffmpeg.wasm/blob/3146581ad86e22caa3e2d689a90fc8886edc5125/Dockerfile">Build definition with pinned dependency versions</a></li>
+</ul>
+<h2>Full license texts</h2>
+<ul>
+<li><a href="GPL-2.0.txt">GNU General Public License, version 2</a></li>
+<li><a href="GPL-3.0.txt">GNU General Public License, version 3</a></li>
+<li><a href="LGPL-2.1.txt">GNU Lesser General Public License, version 2.1</a></li>
+<li><a href="LGPL-3.0.txt">GNU Lesser General Public License, version 3</a></li>
+<li><a href="ffmpeg-wasm-MIT.txt">ffmpeg.wasm MIT License</a></li>
+<li><a href="ffmpeg-wasm-libraries.txt">Licenses of libraries included in the FFmpeg cores</a></li>
+</ul>
+<h2>Included libraries</h2>
+<p>Each library remains under its respective license. x265 is included only in the multithreaded core.</p>
+<ul><li><a href="https://code.videolan.org/videolan/x264/-/tree/b35605ace3ddf7c1a5d67a2eb553f034aef41d55">x264</a></li>
+<li><a href="https://bitbucket.org/multicoreware/x265_git/src/e444744c03978c1fb4e037168967020cf2648427/">x265</a></li>
+<li><a href="https://github.com/webmproject/libvpx/tree/6df3ec34557879fff673706f4a1d9fbd0f3a6f0e">libvpx</a></li>
+<li><a href="https://github.com/ffmpegwasm/lame/tree/2badea1974ae36cb8312afe99cff1e6b3b5decee">lame</a></li>
+<li><a href="https://github.com/xiph/ogg/tree/be05b13e98b048f0b5a0f5fa8ce514d56db5f822">ogg</a></li>
+<li><a href="https://github.com/xiph/theora/tree/8e4808736e9c181b971306cc3f05df9e61354004">theora</a></li>
+<li><a href="https://github.com/xiph/vorbis/tree/0657aee69dec8508a0011f47f3b69d7538e9d262">vorbis</a></li>
+<li><a href="https://github.com/madler/zlib/tree/da607da739fa6047df13e66a2af6b8bec7c2a498">zlib</a></li>
+<li><a href="https://github.com/webmproject/libwebp/tree/4fa21912338357f89e4fd51cf2368325b59e9bd9">libwebp</a></li>
+<li><a href="https://github.com/freetype/freetype/tree/0a0221a1347e2f1e07c395263540026e9a0aa7c7">freetype2</a></li>
+<li><a href="https://github.com/fribidi/fribidi/tree/b93119f5fdc7ea47672cc304c1455ffa6dfe7536">fribidi</a></li>
+<li><a href="https://github.com/harfbuzz/harfbuzz/tree/863d3f7787c6df18d20e4535c5906bf3eb803bd5">harfbuzz</a></li>
+<li><a href="https://github.com/libass/libass/tree/4a05d8127f525943ebf45fdc6497c9e665947f0d">libass</a></li>
+<li><a href="https://github.com/sekrit-twc/zimg/tree/f819b14e8f39d1282400b0d9543e8ef73c1b2bbd">zimg</a></li>
+<li><a href="https://code.videolan.org/videolan/dav1d/-/tree/54706fc6bc0cdecab7e9593974a4039cc038fca7">dav1d</a></li>
+<li><a href="https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz">opus</a></li></ul>
+<h2>Requesting source code</h2>
+<p>On request, Blake Baldwin will provide the complete corresponding source for the distributed FFmpeg components for at least three years. Requests can be made at <a href="https://github.com/blakecbaldwin/squish/issues">Squish issues on GitHub</a>.</p>
+<p>The Windows desktop app uses separate FFmpeg builds; see the <a href="https://github.com/blakecbaldwin/squish/blob/main/THIRD_PARTY_NOTICES.md">third-party notices</a>.</p>
+<footer>Squish isn't affiliated with Discord or OpenAI; preset names just describe their upload limits.</footer>
+</main>
+</body>
+</html>
