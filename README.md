@@ -10,22 +10,21 @@ Prefer no install? Get the [portable version](https://github.com/blakecbaldwin/s
 2. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**. This happens because the app isn't code-signed.
 3. Open Squish, drop in a video, pick a size, and click start. The smaller copy is saved next to your original.
 
+![Squish with three videos queued and the planned output for each](docs/screenshots/desktop-ready.png)
+
 Windows desktop app that shrinks a video to fit under an upload limit (Discord, email, ChatGPT and more). Drop a file, pick a size, get `<name>-squished-<size>MB.mp4` next to the original. The original is never touched.
 
 Stack: Electron, TypeScript, Vite (electron-vite). ffmpeg and ffprobe are bundled via `ffmpeg-static` and `ffprobe-static`, so nothing else needs installing.
 
 ## Screenshots
 
-Not committed yet. The hub sandbox cannot run a headless browser (missing system libraries), so none could be captured there. To generate them locally:
+**Start:** drop videos into the window and pick a target size.
 
-```
-npm run build
-npm i --no-save playwright
-npx playwright install chromium-headless-shell
-node docs/capture-screenshots.mjs
-```
+![Squish empty drop zone and target size presets](docs/screenshots/empty.png)
 
-This renders the real UI with a mocked API and writes PNGs to `docs/screenshots/`. Commit them and link them here.
+**Compress:** follow the progress of the current video and open the folder when a file is done.
+
+![Squish compressing a video, with one file completed](docs/screenshots/desktop-progress.png)
 
 ## Use it
 
@@ -57,6 +56,17 @@ npm run dist       # build + Windows NSIS installer and portable .exe into relea
 ```
 
 `npm run dist` is meant for Windows (it needs the Windows ffmpeg binary that `ffmpeg-static` downloads on install). The app itself runs on macOS and Linux with `npm run dev`.
+
+To regenerate the screenshots (the real UI with a mocked API), run:
+
+```
+npm run build
+npm i --no-save playwright
+npx playwright install chromium-headless-shell
+node docs/capture-screenshots.mjs
+```
+
+The images are written to `docs/screenshots/`.
 
 ## Release (Windows installer and portable exe)
 
