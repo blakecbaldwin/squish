@@ -98,6 +98,13 @@ function registerIpc(): void {
 
   ipcMain.handle('squish:cancel', (e) => (trusted(e), compressor.cancel()))
 
+  ipcMain.handle('squish:openLicenses', async (e): Promise<void> => {
+    trusted(e)
+    const dir = app.isPackaged ? process.resourcesPath : app.getAppPath()
+    const error = await shell.openPath(join(dir, 'THIRD_PARTY_NOTICES.md'))
+    if (error) await shell.openExternal('https://github.com/blakecbaldwin/squish/blob/main/THIRD_PARTY_NOTICES.md')
+  })
+
   ipcMain.handle('squish:openFolder', (e, path: unknown) => {
     trusted(e)
     if (typeof path !== 'string' || !compressor.outputs.has(path)) throw new Error('Unknown file.')

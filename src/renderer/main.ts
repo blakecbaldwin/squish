@@ -206,6 +206,7 @@ async function init(): Promise<void> {
     settings.useGpu = (e.target as HTMLInputElement).checked
     save()
   }
+  $('licenses').onclick = () => void api.openLicenses()
   $('start').onclick = start
   $('cancel').onclick = () => void api.cancel()
   $('clear').onclick = () => {

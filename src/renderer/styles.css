@@ -51,6 +51,7 @@ input:focus, select:focus { outline: 2px solid var(--cyan); outline-offset: 0; }
 
 footer { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 14px 24px; background: rgba(255,255,255,.96); border-top: 1px solid var(--line); }
 footer #hint { color: var(--muted); }
+footer #licenses { margin-left: auto; background: none; border: 0; padding: 4px; color: var(--muted); font-size: 12px; text-decoration: underline; cursor: pointer; }
 button { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
 button:hover:not(:disabled) { border-color: var(--cyan); }
 button.primary { background: var(--cyan); border-color: var(--cyan); color: #fff; font-weight: 600; }
