@@ -2,9 +2,9 @@
 
 ## Download for Windows
 
-### [⬇ Download Squish for Windows](https://github.com/blakecbaldwin/squish/releases/latest/download/Squish-Setup-0.1.0.exe)
+### [⬇ Download Squish for Windows](https://github.com/blakecbaldwin/squish/releases/latest/download/Squish-Setup.exe)
 
-Prefer no install? Get the [portable version](https://github.com/blakecbaldwin/squish/releases/latest/download/Squish-Portable-0.1.0.exe) instead. It runs straight from the file you download.
+Prefer no install? Get the [portable version](https://github.com/blakecbaldwin/squish/releases/latest/download/Squish-Portable.exe) instead. It runs straight from the file you download.
 
 1. Download the installer above and open it. Pick a folder if you like, then finish the install.
 2. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**. This happens because the app isn't code-signed.
