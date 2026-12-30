@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PART = 20 * 1024 * 1024
 for (const [dir, pkg] of [['st', 'core'], ['mt', 'core-mt']]) {
-  const src = join(root, 'node_modules/@ffmpeg', pkg, 'dist/umd')
+  const src = join(root, 'node_modules/@ffmpeg', pkg, 'dist/esm')
   const out = join(root, 'web/public/ffmpeg', dir)
   rmSync(out, { recursive: true, force: true })
   mkdirSync(out, { recursive: true })
