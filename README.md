@@ -6,7 +6,7 @@
 
 Prefer no install? Get the [portable version](https://github.com/blakecbaldwin/squish/releases/latest/download/Squish-Portable.exe) instead. It runs straight from the file you download.
 
-Or try it in your browser: https://squish-web.<subdomain>.workers.dev (TODO: replace after deploy). Your video never leaves your computer.
+[Or try it in your browser](https://squish-web.blakebaldwin007.workers.dev/). Your video never leaves your computer.
 
 1. Download the installer above and open it. Pick a folder if you like, then finish the install.
 2. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**. This happens because the app isn't code-signed.
